@@ -193,6 +193,37 @@ const resumeData: ResumeData = {
   ],
   projects: [
     {
+      title: "CFPB Complaint MCP Server",
+      date: "December 2026",
+      group: "Generative AI",
+      category: "MCP / Agent Tooling",
+      description:
+        "An MCP server that lets Claude and any other MCP client search the CFPB's 20M+ consumer complaint database in plain language, with server-side aggregation so counts and rankings cover every matching record rather than a sample.",
+      details: [
+        "Exposed five tools (search, stats, single-complaint lookup, filter-value discovery, company lookup) over the CFPB API, plus a cfpb://values/{field} resource for clients that read resources",
+        "Added rapidfuzz company-name matching so everyday names resolve to the database's exact legal names, and tool instructions that push counting work server-side instead of into the model",
+        "Shipped zero-install distribution via uv run from a raw GitHub URL, and a Langfuse-traced OpenRouter chat agent as a standalone alternative to an MCP client",
+      ],
+      technologies: ["MCP", "FastMCP", "Python", "OpenRouter", "Langfuse", "RapidFuzz", "REST APIs"],
+      githubLink: "https://github.com/AliHaider20/cfpb-mcp-server",
+    },
+    {
+      title: "Job Chat",
+      date: "December 2026",
+      group: "Generative AI",
+      category: "Agentic AI",
+      description:
+        "A private job-application assistant built on LangGraph that answers questions about your background, scores your profile against a job description, and drafts cover letters and outreach — grounded only in your own career documents.",
+      details: [
+        "Built a LangGraph state graph with a semantic router that sends each request down a trivial, retrieval, or full-profile path, cutting prompt tokens 75% on narrow questions and 95% on pleasantries",
+        "Implemented hybrid retrieval over uploaded resumes and portfolios: BM25 keyword ranking fused with FAISS cosine similarity over FastEmbed ONNX vectors via reciprocal-rank fusion",
+        "Computed the ATS match score in Python from the model's matched/missing keyword lists so the score can never contradict its own evidence; SQLite checkpointing persists threads across restarts",
+        "Covered the suite with unit tests in CI on every push, including an isolation test asserting the tests never touch real credentials or profile documents",
+      ],
+      technologies: ["LangGraph", "FAISS", "BM25", "FastEmbed", "Gradio", "SQLite", "Langfuse", "OpenRouter", "Python"],
+      githubLink: "https://github.com/AliHaider20/job-chat",
+    },
+    {
       title: "YouTube Video Content Search",
       date: "September 2026",
       group: "Generative AI",
